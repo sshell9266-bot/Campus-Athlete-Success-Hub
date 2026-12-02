@@ -13,10 +13,16 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-
+    <!-- Allows keyboard users to bypass navigation -->
+    <a href="#mainContent"
+       class="visually-hidden-focusable skip-link">
+        Skip to main content
+    </a>
+    
     <!-- Website header and navigation -->
     <header class="site-header">
-        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark"
+             aria-label="Main navigation">
             <div class="container">
                 <a class="navbar-brand fw-bold" href="index.html">
                     Campus Athlete Success Hub
@@ -38,13 +44,19 @@
                                href="index.html">Home</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="workouts.html">Workouts</a>
+                            <a class="nav-link" href="workouts.html">
+                                Workouts
+                            </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="nutrition.html">Nutrition</a>
+                            <a class="nav-link" href="nutrition.html">
+                                Nutrition
+                            </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="recovery.html">Recovery</a>
+                            <a class="nav-link" href="recovery.html">
+                                Resources
+                            </a>
                         </li>
                     </ul>
                 </div>
@@ -53,57 +65,104 @@
     </header>
 
     <!-- Main athlete dashboard -->
-    <main class="container my-4">
+    <main id="mainContent" class="container my-4" tabindex="-1">
 
         <!-- Welcome section -->
-        <section class="mb-4">
-            <h1>Welcome, Athlete!</h1>
+        <section class="mb-4" aria-labelledby="welcomeHeading">
+            <h1 id="welcomeHeading">Welcome, Athlete!</h1>
+
             <p id="currentDateTime" class="text-muted">
                 Your dashboard is loading...
+            </p>
+
+            <p>
+                Manage your training, nutrition, and recovery
+                all in one place.
             </p>
         </section>
 
         <!-- Weather and daily motivation -->
         <div class="row g-4 mb-4">
 
-            <!-- Weather information from API -->
-            <section class="col-md-6">
+            <!-- Live weather information from Open-Meteo -->
+            <section class="col-md-6" aria-labelledby="weatherHeading">
                 <div class="card h-100">
                     <div class="card-body">
-                        <h2 class="h4">Weather</h2>
-                        <p id="weatherTemperature">
-                            Temperature: Loading...
-                        </p>
-                        <p id="weatherConditions">
-                            Conditions: Loading...
-                        </p>
-                        <p id="weatherLocation">
-                            Location: Newberry, SC
+                        <h2 id="weatherHeading" class="h4">
+                            Weather
+                        </h2>
+
+                        <div id="weatherDisplay"
+                             aria-live="polite"
+                             aria-atomic="true">
+
+                            <p id="weatherTemperature">
+                                Temperature: Loading...
+                            </p>
+
+                            <p id="weatherConditions">
+                                Conditions: Loading...
+                            </p>
+
+                            <p id="weatherLocation">
+                                Location: Newberry, SC
+                            </p>
+
+                        </div>
+
+                        <button id="refreshWeather"
+                                class="btn btn-primary"
+                                type="button">
+                            Refresh Weather
+                        </button>
+
+                        <p class="small text-muted mt-3 mb-0">
+                            Weather data provided by
+                            <a href="https://open-meteo.com/"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                Open-Meteo
+                            </a>.
                         </p>
                     </div>
                 </div>
             </section>
 
-            <!-- Motivational quote from API -->
-            <section class="col-md-6">
+            <!-- Motivational quotes from DummyJSON -->
+            <section class="col-md-6" aria-labelledby="motivationHeading">
                 <div class="card h-100">
                     <div class="card-body">
-                        <h2 class="h4">Daily Motivation</h2>
+                        <h2 id="motivationHeading" class="h4">
+                            Daily Motivation
+                        </h2>
 
-                        <blockquote class="blockquote">
-                            <p id="motivationalQuote">
-                                Loading motivational quote...
-                            </p>
-                            <footer id="quoteAuthor" class="blockquote-footer">
+                        <figure aria-live="polite" aria-atomic="true">
+                            <blockquote class="blockquote">
+                                <p id="motivationalQuote">
+                                    Loading motivational quote...
+                                </p>
+                            </blockquote>
+
+                            <figcaption id="quoteAuthor"
+                                        class="blockquote-footer mt-1">
                                 Campus Athlete Success Hub
-                            </footer>
-                        </blockquote>
+                            </figcaption>
+                        </figure>
 
                         <button id="refreshQuote"
                                 class="btn btn-primary"
                                 type="button">
                             Refresh Quote
                         </button>
+
+                        <p class="small text-muted mt-3 mb-0">
+                            Quotes provided by
+                            <a href="https://dummyjson.com/"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                DummyJSON
+                            </a>.
+                        </p>
                     </div>
                 </div>
             </section>
@@ -113,15 +172,27 @@
         <!-- Workout summary and quick access -->
         <div class="row g-4">
 
-            <!-- Recent workout -->
-            <section class="col-md-6">
+            <!-- Summary of locally saved workouts -->
+            <section class="col-md-6" aria-labelledby="summaryHeading">
                 <div class="card h-100">
                     <div class="card-body">
-                        <h2 class="h4">Workout Summary</h2>
+                        <h2 id="summaryHeading" class="h4">
+                            Workout Summary
+                        </h2>
 
-                        <p id="recentWorkout">
-                            Recent Workout: No workouts logged yet.
-                        </p>
+                        <div aria-live="polite" aria-atomic="true">
+                            <p id="recentWorkout">
+                                Recent Workout: No workouts logged yet.
+                            </p>
+
+                            <p id="dashboardWorkoutStreak">
+                                Current Workout Streak: 0 days
+                            </p>
+
+                            <p id="dashboardTotalWorkouts">
+                                Total Workouts: 0
+                            </p>
+                        </div>
 
                         <a href="workouts.html" class="btn btn-primary">
                             View Workouts
@@ -130,11 +201,13 @@
                 </div>
             </section>
 
-            <!-- Quick navigation -->
-            <section class="col-md-6">
+            <!-- Quick navigation to the main features -->
+            <section class="col-md-6" aria-labelledby="quickAccessHeading">
                 <div class="card h-100">
                     <div class="card-body">
-                        <h2 class="h4">Quick Access</h2>
+                        <h2 id="quickAccessHeading" class="h4">
+                            Quick Access
+                        </h2>
 
                         <div class="d-grid gap-2">
                             <a href="workouts.html"
@@ -159,18 +232,30 @@
         </div>
     </main>
 
-    <!-- Website footer -->
-    <footer class="bg-dark text-white text-center py-3 mt-5">
+    <!-- Website footer and informational links -->
+    <footer class="site-footer bg-dark text-white text-center py-3 mt-5">
         <div class="container">
-            <a href="recovery.html#about" class="text-white">About</a>
-            <span class="mx-2">|</span>
-            <a href="recovery.html#accessibility" class="text-white">
-                Accessibility
-            </a>
-            <span class="mx-2">|</span>
-            <a href="recovery.html#contact" class="text-white">
-                Contact
-            </a>
+            <nav aria-label="Footer navigation">
+                <a href="recovery.html#about" class="text-white">
+                    About
+                </a>
+
+                <span class="mx-2" aria-hidden="true">|</span>
+
+                <a href="recovery.html#accessibility" class="text-white">
+                    Accessibility
+                </a>
+
+                <span class="mx-2" aria-hidden="true">|</span>
+
+                <a href="recovery.html#contact" class="text-white">
+                    Contact
+                </a>
+            </nav>
+
+            <p class="small mt-2 mb-0">
+                Campus Athlete Success Hub | Student Web Development Project
+            </p>
         </div>
     </footer>
 
