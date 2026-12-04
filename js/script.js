@@ -1,3 +1,5 @@
+"use strict";
+
 //Campus Athlete Success Hub - Dashboard
 
 // CONFIGURATION
