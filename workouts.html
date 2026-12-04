@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Log workouts and track athletic activity.">
+    <meta name="description" content="Log workouts, track athletic progress, and monitor personal records.">
     <title>Workout Tracker | Campus Athlete Success Hub</title>
 
     <!-- Bootstrap and custom styling -->
@@ -12,9 +12,16 @@
 </head>
 <body>
 
+    <!-- Keyboard accessibility shortcut -->
+    <a href="#mainContent"
+       class="visually-hidden-focusable skip-link">
+        Skip to main content
+    </a>
+
     <!-- Site navigation -->
-    <header>
-        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <header class="site-header">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark"
+             aria-label="Main navigation">
             <div class="container">
                 <a class="navbar-brand fw-bold" href="index.html">
                     Campus Athlete Success Hub
@@ -39,10 +46,14 @@
                                href="workouts.html">Workouts</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="nutrition.html">Nutrition</a>
+                            <a class="nav-link" href="nutrition.html">
+                                Nutrition
+                            </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="recovery.html">Resources</a>
+                            <a class="nav-link" href="recovery.html">
+                                Resources
+                            </a>
                         </li>
                     </ul>
                 </div>
@@ -50,41 +61,54 @@
         </nav>
     </header>
 
-    <main class="container my-4">
+    <main id="mainContent" class="container my-4" tabindex="-1">
 
         <!-- Page introduction -->
-        <section class="mb-4">
-            <h1>Workout Tracker</h1>
+        <section class="mb-4" aria-labelledby="workoutHeading">
+            <h1 id="workoutHeading">Workout Tracker</h1>
             <p>
-                Log your workouts and keep a record of your
-                training activities.
+                Log workouts, track your progress, and monitor
+                personal records throughout your training.
             </p>
         </section>
 
         <div class="row g-4 mb-4">
 
-            <!-- Workout entry form -->
-            <section class="col-lg-7">
+            <!-- Workout entry and editing form -->
+            <section class="col-lg-7" aria-labelledby="entryHeading">
                 <div class="card h-100">
                     <div class="card-body">
-                        <h2 class="h4">Workout Entry Form</h2>
+
+                        <h2 id="entryHeading" class="h4">
+                            Workout Entry Form
+                        </h2>
+
+                        <p class="small text-muted">
+                            Required fields are marked with an asterisk (*).
+                        </p>
 
                         <form id="workoutForm">
+
+                            <!-- Identifies the workout being edited -->
+                            <input type="hidden" id="editingWorkoutId">
+
                             <div class="row g-3">
 
                                 <!-- Workout date -->
                                 <div class="col-md-6">
                                     <label for="workoutDate" class="form-label">
-                                        Date
+                                        Date *
                                     </label>
-                                    <input type="date" class="form-control"
-                                           id="workoutDate" required>
+                                    <input type="date"
+                                           class="form-control"
+                                           id="workoutDate"
+                                           required>
                                 </div>
 
-                                <!-- Workout type -->
+                                <!-- Workout category -->
                                 <div class="col-md-6">
                                     <label for="workoutType" class="form-label">
-                                        Workout Type
+                                        Workout Type *
                                     </label>
                                     <select class="form-select"
                                             id="workoutType" required>
@@ -100,146 +124,356 @@
                                 <!-- Exercise or activity name -->
                                 <div class="col-12">
                                     <label for="exerciseName" class="form-label">
-                                        Exercise or Activity
+                                        Exercise or Activity *
                                     </label>
-                                    <input type="text" class="form-control"
+                                    <input type="text"
+                                           class="form-control"
                                            id="exerciseName"
+                                           maxlength="100"
                                            placeholder="e.g., Squats, Running, Wrestling Practice"
                                            required>
                                 </div>
 
-                                <!-- Strength training fields -->
-                                <div class="col-md-4" id="setsField" >
+                                <!-- Conditional strength training fields -->
+                                <div class="col-md-4" id="setsField" hidden>
                                     <label for="workoutSets" class="form-label">
-                                        Sets
+                                        Sets *
                                     </label>
-                                    <input type="number" class="form-control"
-                                           id="workoutSets" min="1">
+                                    <input type="number"
+                                           class="form-control"
+                                           id="workoutSets"
+                                           min="1"
+                                           step="1"
+                                           disabled>
                                 </div>
 
-                                <div class="col-md-4" id="repsField" >
+                                <div class="col-md-4" id="repsField" hidden>
                                     <label for="workoutReps" class="form-label">
-                                        Reps
+                                        Reps *
                                     </label>
-                                    <input type="number" class="form-control"
-                                           id="workoutReps" min="1">
+                                    <input type="number"
+                                           class="form-control"
+                                           id="workoutReps"
+                                           min="1"
+                                           step="1"
+                                           disabled>
                                 </div>
 
-                                <div class="col-md-4" id="weightField" >
+                                <div class="col-md-4" id="weightField" hidden>
                                     <label for="workoutWeight" class="form-label">
                                         Weight (lbs) - Optional
                                     </label>
-                                    <input type="number" class="form-control"
+                                    <input type="number"
+                                           class="form-control"
                                            id="workoutWeight"
-                                           min="0" step="0.5">
+                                           min="0"
+                                           step="0.5"
+                                           disabled>
                                 </div>
 
-                                <!-- Cardio and other workout fields -->
-                                <div class="col-md-6" id="durationField" >
+                                <!-- Conditional cardio and activity fields -->
+                                <div class="col-md-6" id="durationField" hidden>
                                     <label for="workoutDuration" class="form-label">
-                                        Duration (minutes)
+                                        Duration (minutes) *
                                     </label>
-                                    <input type="number" class="form-control"
+                                    <input type="number"
+                                           class="form-control"
                                            id="workoutDuration"
-                                           min="0.5" step="0.5">
+                                           min="0.5"
+                                           step="0.5"
+                                           disabled>
                                 </div>
 
-                                <div class="col-md-6" id="distanceField" >
+                                <div class="col-md-6" id="distanceField" hidden>
                                     <label for="workoutDistance" class="form-label">
                                         Distance (miles) - Optional
                                     </label>
-                                    <input type="number" class="form-control"
+                                    <input type="number"
+                                           class="form-control"
                                            id="workoutDistance"
-                                           min="0" step="0.01">
+                                           min="0"
+                                           step="0.01"
+                                           disabled>
                                 </div>
 
-                                <div class="col-12" id="notesField" >
+                                <!-- Optional workout notes -->
+                                <div class="col-12" id="notesField" hidden>
                                     <label for="workoutNotes" class="form-label">
                                         Workout Notes - Optional
                                     </label>
                                     <textarea class="form-control"
                                               id="workoutNotes"
                                               rows="3"
-                                              placeholder="Describe your workout or practice"></textarea>
+                                              maxlength="1000"
+                                              placeholder="Describe your workout or practice"
+                                              disabled></textarea>
                                 </div>
 
                             </div>
 
-                            <!-- Save workout -->
-                            <button type="submit" class="btn btn-primary mt-3">
-                                Save Workout
-                            </button>
+                            <!-- Save and cancel editing controls -->
+                            <div class="d-flex flex-wrap gap-2 mt-3">
+                                <button type="submit"
+                                        id="saveWorkoutButton"
+                                        class="btn btn-primary">
+                                    Save Workout
+                                </button>
 
-                            <p id="workoutMessage" class="mt-2"
-                               role="status" aria-live="polite"></p>
+                                <button type="button"
+                                        id="cancelWorkoutEdit"
+                                        class="btn btn-outline-secondary"
+                                        hidden>
+                                    Cancel Edit
+                                </button>
+                            </div>
+
+                            <!-- Accessible form feedback -->
+                            <p id="workoutMessage"
+                               class="mt-2 mb-0"
+                               role="status"
+                               aria-live="polite"></p>
+
                         </form>
                     </div>
                 </div>
             </section>
 
-            <!-- Features planned for the final project -->
-            <section class="col-lg-5">
+            <!-- Personal records and training statistics -->
+            <section class="col-lg-5" aria-labelledby="recordsHeading">
                 <div class="card h-100">
                     <div class="card-body">
-                        <h2 class="h4">Coming in the Final Version</h2>
 
-                        <p>
-                            The current version allows athletes to
-                            record workouts and review their history.
+                        <h2 id="recordsHeading" class="h4">
+                            Personal Records &amp; Streaks
+                        </h2>
+
+                        <div class="row g-3 mb-4">
+
+                            <div class="col-6">
+                                <div class="stat-box">
+                                    <p class="text-muted small mb-1">
+                                        Total Workouts
+                                    </p>
+                                    <p id="totalWorkouts"
+                                       class="fs-3 fw-bold mb-0">0</p>
+                                </div>
+                            </div>
+
+                            <div class="col-6">
+                                <div class="stat-box">
+                                    <p class="text-muted small mb-1">
+                                        Current Streak
+                                    </p>
+                                    <p id="currentStreak"
+                                       class="fs-3 fw-bold mb-0">0 days</p>
+                                </div>
+                            </div>
+
+                            <div class="col-6">
+                                <div class="stat-box">
+                                    <p class="text-muted small mb-1">
+                                        Longest Streak
+                                    </p>
+                                    <p id="longestStreak"
+                                       class="fs-4 fw-bold mb-0">0 days</p>
+                                </div>
+                            </div>
+
+                            <div class="col-6">
+                                <div class="stat-box">
+                                    <p class="text-muted small mb-1">
+                                        Logged This Week
+                                    </p>
+                                    <p id="weeklyWorkouts"
+                                       class="fs-4 fw-bold mb-0">0</p>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <h3 class="h5">Strength Personal Records</h3>
+
+                        <p class="small text-muted">
+                            Your highest recorded weight for each
+                            strength exercise appears below.
                         </p>
 
-                        <p>
-                            Future updates will include:
-                        </p>
+                        <div id="personalRecords" aria-live="polite">
+                            <p>No personal records logged yet.</p>
+                        </div>
 
-                        <ul>
-                            <li>Personal records</li>
-                            <li>Workout streaks</li>
-                            <li>Progress charts</li>
-                            <li>Workout editing and filtering</li>
-                        </ul>
                     </div>
                 </div>
             </section>
 
         </div>
 
-        <!-- Workout history -->
-        <section class="mb-4">
-            <div class="card">
-                <div class="card-body">
-                    <h2 class="h4">Workout History</h2>
+        <!-- Workout progress visualization -->
+        <section class="card mb-4" aria-labelledby="progressHeading">
+            <div class="card-body">
 
-                    <p class="text-muted">
-                        Your saved workouts will appear below.
-                    </p>
+                <h2 id="progressHeading" class="h4">
+                    Workout Progress Chart
+                </h2>
 
-                    <div id="workoutHistory">
-                        <p>No workouts saved yet.</p>
+                <p class="text-muted">
+                    Select an exercise to view your recorded progress
+                    over time.
+                </p>
+
+                <div class="row g-3 mb-3">
+
+                    <div class="col-md-6">
+                        <label for="chartExercise" class="form-label">
+                            Exercise
+                        </label>
+                        <select id="chartExercise" class="form-select">
+                            <option value="">Choose an exercise</option>
+                        </select>
                     </div>
+
+                    <div class="col-md-6">
+                        <label for="chartMetric" class="form-label">
+                            Progress Metric
+                        </label>
+                        <select id="chartMetric" class="form-select">
+                            <option value="weight">Weight (lbs)</option>
+                            <option value="reps">Repetitions</option>
+                            <option value="sets">Sets</option>
+                            <option value="duration">Duration (minutes)</option>
+                            <option value="distance">Distance (miles)</option>
+                        </select>
+                    </div>
+
                 </div>
+
+                <!-- Chart.js visualization -->
+                <div class="chart-container">
+                    <canvas id="workoutChart"
+                            role="img"
+                            aria-label="Workout progress chart"
+                            aria-describedby="chartSummary">
+                        Your browser does not support canvas charts.
+                        Refer to the workout history for recorded values.
+                    </canvas>
+                </div>
+
+                <!-- Text alternative for the chart -->
+                <p id="chartSummary"
+                   class="text-muted small mt-3 mb-0"
+                   aria-live="polite">
+                    Log a workout to begin tracking your progress.
+                </p>
+
             </div>
         </section>
 
+        <!-- Saved workouts and filtering controls -->
+        <section class="card mb-4" aria-labelledby="historyHeading">
+            <div class="card-body">
+
+                <h2 id="historyHeading" class="h4">
+                    Workout History
+                </h2>
+
+                <p class="text-muted">
+                    Review, edit, filter, or delete previously
+                    recorded workouts.
+                </p>
+
+                <div class="row g-3 mb-3">
+
+                    <!-- Filter history by workout category -->
+                    <div class="col-md-6">
+                        <label for="workoutFilter" class="form-label">
+                            Filter by Workout Type
+                        </label>
+                        <select id="workoutFilter" class="form-select">
+                            <option value="All">All Workouts</option>
+                            <option value="Strength">Strength</option>
+                            <option value="Cardio">Cardio</option>
+                            <option value="Wrestling">Wrestling</option>
+                            <option value="Mobility">Mobility</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <!-- Search saved workouts -->
+                    <div class="col-md-6">
+                        <label for="workoutSearch" class="form-label">
+                            Search Workouts
+                        </label>
+                        <input type="search"
+                               id="workoutSearch"
+                               class="form-control"
+                               placeholder="Search by exercise or activity">
+                    </div>
+
+                </div>
+
+                <p id="workoutHistoryCount"
+                   class="small text-muted"
+                   role="status">
+                    Showing 0 workouts.
+                </p>
+
+                <!-- JavaScript renders saved workout entries here -->
+                <div id="workoutHistory">
+                    <p>No workouts saved yet.</p>
+                </div>
+
+                <p id="workoutHistoryMessage"
+                   class="mt-2 mb-0"
+                   role="status"
+                   aria-live="polite"></p>
+
+            </div>
+        </section>
+
+        <!-- Local storage information -->
+        <p class="small text-muted">
+            Your workout data is saved locally in your browser.
+            Clearing your browser's site data may remove saved workouts.
+        </p>
+
     </main>
 
-    <!-- Footer navigation -->
-    <footer class="bg-dark text-white text-center py-3 mt-5">
+    <!-- Consistent website footer -->
+    <footer class="site-footer bg-dark text-white text-center py-3 mt-5">
         <div class="container">
-            <a href="recovery.html#about" class="text-white">About</a>
-            <span class="mx-2">|</span>
-            <a href="recovery.html#accessibility" class="text-white">
-                Accessibility
-            </a>
-            <span class="mx-2">|</span>
-            <a href="recovery.html#contact" class="text-white">
-                Contact
-            </a>
+
+            <nav aria-label="Footer navigation">
+                <a href="recovery.html#about" class="text-white">
+                    About
+                </a>
+
+                <span class="mx-2" aria-hidden="true">|</span>
+
+                <a href="recovery.html#accessibility" class="text-white">
+                    Accessibility
+                </a>
+
+                <span class="mx-2" aria-hidden="true">|</span>
+
+                <a href="recovery.html#contact" class="text-white">
+                    Contact
+                </a>
+            </nav>
+
+            <p class="small mt-2 mb-0">
+                Campus Athlete Success Hub | Student Web Development Project
+            </p>
+
         </div>
     </footer>
 
-    <!-- Bootstrap and custom JavaScript -->
+    <!-- Bootstrap JavaScript -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Chart.js for workout progress visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+
+    <!-- Custom application functionality -->
     <script src="js/script.js"></script>
 
 </body>
