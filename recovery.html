@@ -1,10 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Recovery tips and academic resources for student-athletes.">
-    <title>Recovery & Resources | Campus Athlete Success Hub</title>
+    <meta name="description" content="Track sleep, explore recovery tips, and access academic resources for student-athletes.">
+    <title>Recovery &amp; Resources | Campus Athlete Success Hub</title>
 
     <!-- Bootstrap and custom styling -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -12,10 +13,18 @@
 </head>
 <body>
 
+    <!-- Keyboard accessibility shortcut -->
+    <a href="#mainContent"
+       class="visually-hidden-focusable skip-link">
+        Skip to main content
+    </a>
+
     <!-- Site navigation -->
-    <header>
-        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <header class="site-header">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark"
+             aria-label="Main navigation">
             <div class="container">
+
                 <a class="navbar-brand fw-bold" href="index.html">
                     Campus Athlete Success Hub
                 </a>
@@ -35,167 +44,723 @@
                             <a class="nav-link" href="index.html">Home</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="workouts.html">Workouts</a>
+                            <a class="nav-link" href="workouts.html">
+                                Workouts
+                            </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="nutrition.html">Nutrition</a>
+                            <a class="nav-link" href="nutrition.html">
+                                Nutrition
+                            </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link active" aria-current="page"
-                               href="recovery.html">Recovery</a>
+                            <a class="nav-link active"
+                               aria-current="page"
+                               href="recovery.html">
+                                Resources
+                            </a>
                         </li>
                     </ul>
                 </div>
+
             </div>
         </nav>
     </header>
 
-    <main class="container my-4">
+    <main id="mainContent" class="container my-4" tabindex="-1">
 
         <!-- Page introduction -->
-        <section class="mb-4">
-            <h1>Recovery &amp; Resources</h1>
+        <section class="mb-4" aria-labelledby="recoveryHeading">
+
+            <h1 id="recoveryHeading">
+                Recovery &amp; Resources
+            </h1>
+
             <p>
-                Explore recovery tips and academic resources
-                to help balance athletics and school.
+                Track your sleep, explore recovery tips, and access
+                academic resources to help balance athletics and school.
             </p>
+
         </section>
 
         <div class="row g-4 mb-4">
 
-            <!-- Recovery information -->
-            <section class="col-lg-6">
+            <!-- Daily sleep logging -->
+            <section class="col-lg-6"
+                     aria-labelledby="sleepTrackerHeading">
+
                 <div class="card h-100">
                     <div class="card-body">
-                        <h2 class="h4">Recovery &amp; Wellness Tips</h2>
 
-                        <h3 class="h5">Rest &amp; Recovery</h3>
-                        <p>
-                            Give your body time to recover between
-                            demanding training sessions.
+                        <h2 id="sleepTrackerHeading" class="h4">
+                            Sleep Tracker
+                        </h2>
+
+                        <p class="text-muted">
+                            Record your sleep and monitor your
+                            personal recovery habits.
                         </p>
 
-                        <h3 class="h5">Sleep</h3>
-                        <p>
-                            Try to maintain a consistent sleep
-                            schedule to support recovery.
+                        <p class="small text-muted">
+                            Required fields are marked with an asterisk (*).
                         </p>
 
-                        <h3 class="h5">Mobility</h3>
-                        <p>
-                            Include gentle mobility exercises
-                            when appropriate.
-                        </p>
+                        <form id="sleepForm">
 
-                        <h3 class="h5">Hydration</h3>
-                        <p>
-                            Drink water regularly throughout the day,
-                            especially around physical activity.
-                        </p>
+                            <!-- Identifies a sleep record being edited -->
+                            <input type="hidden" id="editingSleepId">
+
+                            <div class="row g-3">
+
+                                <!-- Date associated with the sleep record -->
+                                <div class="col-md-6">
+
+                                    <label for="sleepDate"
+                                           class="form-label">
+                                        Wake-up Date *
+                                    </label>
+
+                                    <input type="date"
+                                           id="sleepDate"
+                                           class="form-control"
+                                           required>
+
+                                </div>
+
+                                <!-- Total hours slept -->
+                                <div class="col-md-6">
+
+                                    <label for="sleepHours"
+                                           class="form-label">
+                                        Hours Slept *
+                                    </label>
+
+                                    <input type="number"
+                                           id="sleepHours"
+                                           class="form-control"
+                                           min="0"
+                                           max="24"
+                                           step="0.25"
+                                           placeholder="e.g., 7.5"
+                                           required>
+
+                                </div>
+
+                                <!-- Optional sleep quality rating -->
+                                <div class="col-12">
+
+                                    <label for="sleepQuality"
+                                           class="form-label">
+                                        Sleep Quality - Optional
+                                    </label>
+
+                                    <select id="sleepQuality"
+                                            class="form-select">
+
+                                        <option value="">
+                                            Select sleep quality
+                                        </option>
+
+                                        <option value="Excellent">
+                                            Excellent
+                                        </option>
+
+                                        <option value="Good">
+                                            Good
+                                        </option>
+
+                                        <option value="Fair">
+                                            Fair
+                                        </option>
+
+                                        <option value="Poor">
+                                            Poor
+                                        </option>
+
+                                        <option value="Very Poor">
+                                            Very Poor
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                                <!-- Additional sleep observations -->
+                                <div class="col-12">
+
+                                    <label for="sleepNotes"
+                                           class="form-label">
+                                        Sleep Notes - Optional
+                                    </label>
+
+                                    <textarea id="sleepNotes"
+                                              class="form-control"
+                                              rows="3"
+                                              maxlength="1000"
+                                              placeholder="Record anything that affected your sleep"></textarea>
+
+                                </div>
+
+                            </div>
+
+                            <!-- Save or cancel editing -->
+                            <div class="d-flex flex-wrap gap-2 mt-3">
+
+                                <button type="submit"
+                                        id="saveSleepButton"
+                                        class="btn btn-primary">
+                                    Log Sleep
+                                </button>
+
+                                <button type="button"
+                                        id="cancelSleepEdit"
+                                        class="btn btn-outline-secondary"
+                                        hidden>
+                                    Cancel Edit
+                                </button>
+
+                            </div>
+
+                            <p id="sleepMessage"
+                               class="mt-3 mb-0"
+                               role="status"
+                               aria-live="polite">
+                            </p>
+
+                        </form>
+
                     </div>
                 </div>
             </section>
 
-            <!-- Academic information -->
-            <section class="col-lg-6">
+            <!-- Sleep goal and statistics -->
+            <section class="col-lg-6"
+                     aria-labelledby="sleepProgressHeading">
+
                 <div class="card h-100">
                     <div class="card-body">
-                        <h2 class="h4">Academic Success Tips</h2>
 
-                        <h3 class="h5">Time Management</h3>
-                        <p>
-                            Use a weekly schedule to organize
-                            classes, assignments, and practices.
+                        <h2 id="sleepProgressHeading" class="h4">
+                            Sleep Goals &amp; Progress
+                        </h2>
+
+                        <!-- User-defined sleep goal -->
+                        <form id="sleepGoalForm">
+
+                            <label for="sleepGoal"
+                                   class="form-label">
+                                Personal Sleep Goal (hours)
+                            </label>
+
+                            <div class="input-group mb-3">
+
+                                <input type="number"
+                                       id="sleepGoal"
+                                       class="form-control"
+                                       min="0.25"
+                                       max="24"
+                                       step="0.25"
+                                       placeholder="Enter your goal"
+                                       required>
+
+                                <button type="submit"
+                                        class="btn btn-outline-primary">
+                                    Set Goal
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                        <p id="sleepGoalMessage"
+                           class="small"
+                           role="status"
+                           aria-live="polite">
                         </p>
 
-                        <h3 class="h5">Study Strategies</h3>
-                        <p>
-                            Break large assignments into smaller
-                            tasks and review material regularly.
+                        <!-- Sleep statistics -->
+                        <div class="row g-3 mb-4">
+
+                            <div class="col-6">
+                                <div class="stat-box">
+
+                                    <p class="small text-muted mb-1">
+                                        Latest Sleep
+                                    </p>
+
+                                    <p id="latestSleep"
+                                       class="fs-4 fw-bold mb-0">
+                                        No data
+                                    </p>
+
+                                </div>
+                            </div>
+
+                            <div class="col-6">
+                                <div class="stat-box">
+
+                                    <p class="small text-muted mb-1">
+                                        Weekly Average
+                                    </p>
+
+                                    <p id="weeklySleepAverage"
+                                       class="fs-4 fw-bold mb-0">
+                                        No data
+                                    </p>
+
+                                </div>
+                            </div>
+
+                            <div class="col-6">
+                                <div class="stat-box">
+
+                                    <p class="small text-muted mb-1">
+                                        Days Logged This Week
+                                    </p>
+
+                                    <p id="sleepDaysLogged"
+                                       class="fs-4 fw-bold mb-0">
+                                        0
+                                    </p>
+
+                                </div>
+                            </div>
+
+                            <div class="col-6">
+                                <div class="stat-box">
+
+                                    <p class="small text-muted mb-1">
+                                        Goal Met This Week
+                                    </p>
+
+                                    <p id="sleepGoalDays"
+                                       class="fs-4 fw-bold mb-0">
+                                        0 days
+                                    </p>
+
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Accessible sleep goal progress -->
+                        <h3 class="h5">Latest Sleep Goal Progress</h3>
+
+                        <div id="sleepProgress"
+                             class="progress mb-2"
+                             role="progressbar"
+                             aria-label="Latest sleep goal progress"
+                             aria-valuenow="0"
+                             aria-valuemin="0"
+                             aria-valuemax="100">
+
+                            <div id="sleepProgressBar"
+                                 class="progress-bar"
+                                 style="width: 0%">
+                                0%
+                            </div>
+
+                        </div>
+
+                        <p id="sleepProgressText"
+                           class="small text-muted"
+                           aria-live="polite">
+                            Set a sleep goal and log your sleep
+                            to track progress.
                         </p>
 
-                        <h3 class="h5">Academic Support</h3>
-                        <p>
-                            Contact instructors or campus academic
-                            support services when you need help.
+                        <hr>
+
+                        <p class="small text-muted mb-0">
+                            Weekly averages use recorded sleep entries
+                            from the last seven days. Missing entries
+                            are not counted as zero hours.
                         </p>
 
-                        <a href="https://www.newberry.edu/"
-                           class="btn btn-primary mt-2"
-                           target="_blank"
-                           rel="noopener noreferrer">
-                            Visit Newberry College
-                        </a>
                     </div>
                 </div>
             </section>
 
         </div>
 
-        <!-- Features planned for final project -->
-        <section class="card mb-4">
-            <div class="card-body">
-                <h2 class="h4">Coming in the Final Version</h2>
+        <!-- Saved sleep history -->
+        <section class="card mb-4"
+                 aria-labelledby="sleepHistoryHeading">
 
-                <p>
-                    Future updates will include additional tools
-                    for tracking recovery and wellness.
+            <div class="card-body">
+
+                <h2 id="sleepHistoryHeading" class="h4">
+                    Sleep History
+                </h2>
+
+                <p class="text-muted">
+                    Review, edit, or delete your previously
+                    recorded sleep entries.
                 </p>
 
-                <ul>
-                    <li>Daily sleep logging</li>
-                    <li>Personal sleep goals</li>
-                    <li>Sleep history and weekly averages</li>
-                    <li>Sleep progress tracking</li>
-                    <li>Additional wellness tips</li>
-                </ul>
+                <p id="sleepHistoryCount"
+                   class="small text-muted"
+                   role="status">
+                    0 sleep records.
+                </p>
+
+                <!-- JavaScript renders sleep entries here -->
+                <div id="sleepHistory">
+
+                    <p>No sleep records logged yet.</p>
+
+                </div>
+
+                <p id="sleepHistoryMessage"
+                   class="mt-2 mb-0"
+                   role="status"
+                   aria-live="polite">
+                </p>
+
             </div>
         </section>
 
-        <!-- About section -->
-        <section id="about" class="mb-4">
-            <h2 class="h4">About</h2>
-            <p>
-                Campus Athlete Success Hub is a student project
-                designed to help student-athletes organize workouts,
-                explore nutrition information, and find recovery
-                and academic resources.
-            </p>
+        <div class="row g-4 mb-4">
+
+            <!-- Recovery and wellness information -->
+            <section class="col-lg-6"
+                     aria-labelledby="wellnessHeading">
+
+                <div class="card h-100">
+                    <div class="card-body">
+
+                        <h2 id="wellnessHeading" class="h4">
+                            Recovery &amp; Wellness Tips
+                        </h2>
+
+                        <div class="tip-card">
+
+                            <h3 class="h5">Rest &amp; Recovery</h3>
+
+                            <p>
+                                Give your body time to recover between
+                                demanding training sessions.
+                            </p>
+
+                        </div>
+
+                        <div class="tip-card">
+
+                            <h3 class="h5">Sleep</h3>
+
+                            <p>
+                                Try to maintain a consistent sleep
+                                schedule to support recovery.
+                            </p>
+
+                        </div>
+
+                        <div class="tip-card">
+
+                            <h3 class="h5">Mobility</h3>
+
+                            <p>
+                                Include gentle mobility exercises
+                                when appropriate.
+                            </p>
+
+                        </div>
+
+                        <div class="tip-card">
+
+                            <h3 class="h5">Hydration</h3>
+
+                            <p>
+                                Drink water regularly throughout the day,
+                                especially around physical activity.
+                            </p>
+
+                        </div>
+
+                        <!-- Additional tips using Bootstrap collapse -->
+                        <div class="collapse" id="additionalRecoveryTips">
+
+                            <div class="tip-card">
+
+                                <h3 class="h5">Stress Management</h3>
+
+                                <p>
+                                    Make time for enjoyable activities,
+                                    relaxation, and breaks from academic
+                                    and athletic responsibilities.
+                                </p>
+
+                            </div>
+
+                            <div class="tip-card">
+
+                                <h3 class="h5">Recovery Nutrition</h3>
+
+                                <p>
+                                    Eat regular, balanced meals to support
+                                    your energy needs and recovery.
+                                </p>
+
+                                <a href="nutrition.html">
+                                    Explore nutrition resources
+                                </a>
+
+                            </div>
+
+                            <div class="tip-card">
+
+                                <h3 class="h5">Athletic Training Support</h3>
+
+                                <p>
+                                    Contact your athletic trainer or another
+                                    qualified healthcare professional about
+                                    injuries, persistent pain, or concerns
+                                    about your recovery.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <button type="button"
+                                id="recoveryTipsButton"
+                                class="btn btn-outline-primary mt-3"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#additionalRecoveryTips"
+                                aria-expanded="false"
+                                aria-controls="additionalRecoveryTips">
+                            View More Tips
+                        </button>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- Academic support resources -->
+            <section class="col-lg-6"
+                     aria-labelledby="academicHeading">
+
+                <div class="card h-100">
+                    <div class="card-body">
+
+                        <h2 id="academicHeading" class="h4">
+                            Academic Support &amp; Study Strategies
+                        </h2>
+
+                        <div class="tip-card">
+
+                            <h3 class="h5">Time Management</h3>
+
+                            <p>
+                                Use a weekly schedule to organize
+                                classes, assignments, practices,
+                                and competitions.
+                            </p>
+
+                        </div>
+
+                        <div class="tip-card">
+
+                            <h3 class="h5">Study Strategies</h3>
+
+                            <p>
+                                Break large assignments into smaller
+                                tasks and review material regularly.
+                            </p>
+
+                        </div>
+
+                        <div class="tip-card">
+
+                            <h3 class="h5">Academic Support</h3>
+
+                            <p>
+                                Contact instructors or campus academic
+                                support services when you need help.
+                            </p>
+
+                        </div>
+
+                        <div class="collapse" id="additionalStudyResources">
+
+                            <div class="tip-card">
+
+                                <h3 class="h5">Active Recall</h3>
+
+                                <p>
+                                    Test yourself on course material
+                                    instead of relying only on rereading.
+                                </p>
+
+                            </div>
+
+                            <div class="tip-card">
+
+                                <h3 class="h5">Spaced Practice</h3>
+
+                                <p>
+                                    Spread study sessions across several
+                                    days instead of studying everything
+                                    at the last minute.
+                                </p>
+
+                            </div>
+
+                            <div class="tip-card">
+
+                                <h3 class="h5">Communication</h3>
+
+                                <p>
+                                    Communicate with instructors early
+                                    about athletic travel, scheduling
+                                    conflicts, and academic concerns.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="d-flex flex-wrap gap-2 mt-3">
+
+                            <button type="button"
+                                    id="studyResourcesButton"
+                                    class="btn btn-outline-primary"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#additionalStudyResources"
+                                    aria-expanded="false"
+                                    aria-controls="additionalStudyResources">
+                                Open Study Resources
+                            </button>
+
+                            <a href="https://www.newberry.edu/"
+                               class="btn btn-primary"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                Visit Newberry College
+                            </a>
+
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Project information -->
+        <section id="about"
+                 class="card mb-4"
+                 aria-labelledby="aboutHeading">
+
+            <div class="card-body">
+
+                <h2 id="aboutHeading" class="h4">About</h2>
+
+                <p>
+                    Campus Athlete Success Hub is a student project
+                    designed to help student-athletes organize workouts,
+                    explore nutrition information, track hydration,
+                    monitor sleep, and find recovery and academic resources.
+                </p>
+
+                <p class="mb-0">
+                    The website brings these tools together in one
+                    convenient location to help students balance
+                    academic and athletic responsibilities.
+                </p>
+
+            </div>
         </section>
 
-        <!-- Accessibility section -->
-        <section id="accessibility" class="mb-4">
-            <h2 class="h4">Accessibility</h2>
-            <p>
-                This website uses semantic HTML, labeled forms,
-                and responsive navigation to support accessible use.
-            </p>
+        <!-- Accessibility information -->
+        <section id="accessibility"
+                 class="card mb-4"
+                 aria-labelledby="accessibilityHeading">
+
+            <div class="card-body">
+
+                <h2 id="accessibilityHeading" class="h4">
+                    Accessibility
+                </h2>
+
+                <p>
+                    This website is designed to support accessible use
+                    across different devices and browsing preferences.
+                </p>
+
+                <ul class="mb-0">
+
+                    <li>Semantic HTML and organized headings.</li>
+                    <li>Keyboard-accessible navigation and controls.</li>
+                    <li>Skip-to-content links.</li>
+                    <li>Clearly labeled form fields.</li>
+                    <li>Accessible status messages and progress indicators.</li>
+                    <li>Responsive layouts and reduced-motion support.</li>
+
+                </ul>
+
+            </div>
         </section>
 
-        <!-- Contact section -->
-        <section id="contact" class="mb-4">
-            <h2 class="h4">Contact</h2>
-            <p>
-                For questions about this student project,
-                contact the project creator through the
-                course submission platform.
-            </p>
+        <!-- Contact information -->
+        <section id="contact"
+                 class="card mb-4"
+                 aria-labelledby="contactHeading">
+
+            <div class="card-body">
+
+                <h2 id="contactHeading" class="h4">
+                    Contact
+                </h2>
+
+                <p class="mb-0">
+                    For questions, accessibility concerns, or feedback
+                    about this student project, contact the project
+                    creator through the course submission platform.
+                </p>
+
+            </div>
         </section>
+
+        <!-- Local storage and wellness information -->
+        <p class="small text-muted">
+            Your sleep records and personal goals are saved locally
+            in your browser. Clearing your browser's site data may
+            remove these records. The recovery tools and information
+            on this website are for general educational purposes
+            and are not a substitute for professional medical advice.
+        </p>
 
     </main>
 
-    <!-- Footer navigation -->
-    <footer class="bg-dark text-white text-center py-3 mt-5">
+    <!-- Consistent website footer -->
+    <footer class="site-footer bg-dark text-white text-center py-3 mt-5">
         <div class="container">
-            <a href="recovery.html#about" class="text-white">About</a>
-            <span class="mx-2">|</span>
-            <a href="recovery.html#accessibility" class="text-white">
-                Accessibility
-            </a>
-            <span class="mx-2">|</span>
-            <a href="recovery.html#contact" class="text-white">
-                Contact
-            </a>
+
+            <nav aria-label="Footer navigation">
+
+                <a href="recovery.html#about" class="text-white">
+                    About
+                </a>
+
+                <span class="mx-2" aria-hidden="true">|</span>
+
+                <a href="recovery.html#accessibility" class="text-white">
+                    Accessibility
+                </a>
+
+                <span class="mx-2" aria-hidden="true">|</span>
+
+                <a href="recovery.html#contact" class="text-white">
+                    Contact
+                </a>
+
+            </nav>
+
+            <p class="small mt-2 mb-0">
+                Campus Athlete Success Hub | Student Web Development Project
+            </p>
+
         </div>
     </footer>
 
