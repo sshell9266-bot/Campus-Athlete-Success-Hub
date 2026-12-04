@@ -1,126 +1,206 @@
-"use strict";
+//Campus Athlete Success Hub - Dashboard
 
-/*
-    Campus Athlete Success Hub
-    MVP JavaScript
+// CONFIGURATION
+const WORKOUT_STORAGE_KEY = "campusAthleteWorkouts";
+const API_TIMEOUT = 10000;
 
-    Features:
-    - Current date and time
-    - Motivational quotes API
-    - Weather API
-    - Basic workout tracking
-    - Browser local storage
-*/
+const WEATHER_URL =
+    "https://api.open-meteo.com/v1/forecast" +
+    "?latitude=34.2746&longitude=-81.6187" +
+    "&current=temperature_2m,weather_code,is_day" +
+    "&temperature_unit=fahrenheit" +
+    "&timezone=America%2FNew_York";
 
-// DASHBOARD: DATE AND TIME
+const QUOTE_URL = "https://dummyjson.com/quotes/random";
+
+// DATE AND TIME
+
+// Display the current local date and time.
 function updateDateTime() {
     const dateElement = document.getElementById("currentDateTime");
 
-    if (dateElement) {
-        const now = new Date();
+    if (!dateElement) return;
 
-        dateElement.textContent = now.toLocaleString("en-US", {
-            weekday: "long",
-            year: "numeric",
-            month: "long",
-            day: "numeric",
-            hour: "numeric",
-            minute: "2-digit"
-        });
-    }
+    const now = new Date();
+
+    dateElement.textContent = now.toLocaleString("en-US", {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+        hour: "numeric",
+        minute: "2-digit"
+    });
 }
 
-updateDateTime();
+// Format a local date as YYYY-MM-DD.
+function getLocalDate(date = new Date()) {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
 
-if (document.getElementById("currentDateTime")) {
-    setInterval(updateDateTime, 60000);
+    return `${year}-${month}-${day}`;
 }
 
-// DASHBOARD: MOTIVATIONAL QUOTES API
-async function fetchMotivationalQuote() {
-    const quoteElement = document.getElementById("motivationalQuote");
-    const authorElement = document.getElementById("quoteAuthor");
+// API REQUEST HELPER
 
-    if (!quoteElement || !authorElement) return;
+// Fetch JSON with error checking and a timeout.
+async function fetchJSON(url) {
+    const controller = new AbortController();
+
+    const timeout = setTimeout(function () {
+        controller.abort();
+    }, API_TIMEOUT);
 
     try {
-        const response = await fetch(
-            "https://dummyjson.com/quotes/random"
-        );
+        const response = await fetch(url, {
+            signal: controller.signal
+        });
 
         if (!response.ok) {
-            throw new Error("Quote request failed.");
+            throw new Error(`HTTP error: ${response.status}`);
         }
 
-        const data = await response.json();
+        return await response.json();
 
-        if (!data.quote || !data.author) {
-            throw new Error("Invalid quote data.");
-        }
-
-        quoteElement.textContent = `"${data.quote}"`;
-        authorElement.textContent = data.author;
-
-    } catch (error) {
-        console.error("Quote API error:", error);
-
-        quoteElement.textContent =
-            "Keep working toward your goals!";
-        authorElement.textContent =
-            "Campus Athlete Success Hub";
+    } finally {
+        clearTimeout(timeout);
     }
 }
 
-if (document.getElementById("motivationalQuote")) {
-    fetchMotivationalQuote();
+// WEATHER CONDITIONS
 
-    const refreshButton = document.getElementById("refreshQuote");
+// Convert Open-Meteo weather codes into descriptions and icons.
+const WEATHER_CONDITIONS = {
+    0: ["Clear skies", "☀️"],
+    1: ["Mostly clear", "🌤️"],
+    2: ["Partly cloudy", "⛅"],
+    3: ["Overcast", "☁️"],
 
-    if (refreshButton) {
-        refreshButton.addEventListener(
-            "click",
-            fetchMotivationalQuote
-        );
+    45: ["Foggy", "🌫️"],
+    48: ["Freezing fog", "🌫️"],
+
+    51: ["Light drizzle", "🌦️"],
+    53: ["Moderate drizzle", "🌦️"],
+    55: ["Heavy drizzle", "🌧️"],
+
+    56: ["Light freezing drizzle", "🌧️"],
+    57: ["Heavy freezing drizzle", "🌧️"],
+
+    61: ["Light rain", "🌧️"],
+    63: ["Moderate rain", "🌧️"],
+    65: ["Heavy rain", "🌧️"],
+
+    66: ["Light freezing rain", "🌧️"],
+    67: ["Heavy freezing rain", "🌧️"],
+
+    71: ["Light snowfall", "🌨️"],
+    73: ["Moderate snowfall", "🌨️"],
+    75: ["Heavy snowfall", "❄️"],
+    77: ["Snow grains", "❄️"],
+
+    80: ["Light rain showers", "🌦️"],
+    81: ["Moderate rain showers", "🌧️"],
+    82: ["Heavy rain showers", "🌧️"],
+
+    85: ["Light snow showers", "🌨️"],
+    86: ["Heavy snow showers", "❄️"],
+
+    95: ["Thunderstorms", "⛈️"],
+    96: ["Thunderstorms with light hail", "⛈️"],
+    99: ["Thunderstorms with heavy hail", "⛈️"]
+};
+
+// Return the appropriate weather description and icon.
+function getWeatherCondition(code, isDay) {
+    const condition = WEATHER_CONDITIONS[code];
+
+    if (!condition) {
+        return {
+            description: "Conditions unavailable",
+            icon: ""
+        };
     }
+
+    let icon = condition[1];
+
+    // Adjust icons for nighttime conditions.
+    if (isDay === 0 && (code === 0 || code === 1)) {
+        icon = "🌙";
+    }
+
+    if (isDay === 0 && code === 2) {
+        icon = "☁️";
+    }
+
+    return {
+        description: condition[0],
+        icon: icon
+    };
 }
 
-// DASHBOARD: WEATHER API
+// WEATHER API
+
+let weatherLoading = false;
+
+// Retrieve current weather for Newberry, SC.
 async function fetchWeather() {
     const temperature = document.getElementById("weatherTemperature");
     const conditions = document.getElementById("weatherConditions");
     const location = document.getElementById("weatherLocation");
+    const refreshButton = document.getElementById("refreshWeather");
 
     if (!temperature || !conditions || !location) return;
 
+    if (weatherLoading) return;
+
+    weatherLoading = true;
+
+    if (refreshButton) {
+        refreshButton.disabled = true;
+        refreshButton.textContent = "Refreshing...";
+    }
+
+    temperature.textContent = "Loading temperature...";
+    conditions.textContent = "Retrieving weather conditions...";
+    location.textContent = "Location: Newberry, SC";
+
     try {
-        // Weather information for Newberry, South Carolina.
-        const url =
-            "https://api.open-meteo.com/v1/forecast" +
-            "?latitude=34.2746&longitude=-81.6187" +
-            "&current=temperature_2m,weather_code" +
-            "&temperature_unit=fahrenheit";
+        const data = await fetchJSON(WEATHER_URL);
+        const current = data.current;
 
-        const response = await fetch(url);
-
-        if (!response.ok) {
-            throw new Error("Weather request failed.");
-        }
-
-        const data = await response.json();
-
+        // Validate the API response.
         if (
-            !data.current ||
-            typeof data.current.temperature_2m !== "number" ||
-            typeof data.current.weather_code !== "number"
+            !current ||
+            !Number.isFinite(current.temperature_2m) ||
+            !Number.isInteger(current.weather_code)
         ) {
             throw new Error("Invalid weather data.");
         }
 
-        temperature.textContent =
-            `Temperature: ${Math.round(data.current.temperature_2m)}°F`;
+        const weather = getWeatherCondition(
+            current.weather_code,
+            current.is_day
+        );
 
-        conditions.textContent =
-            `Weather Code: ${data.current.weather_code}`;
+        // Create a decorative weather icon.
+        const weatherIcon = document.createElement("span");
+        weatherIcon.className = "weather-icon";
+        weatherIcon.setAttribute("aria-hidden", "true");
+        weatherIcon.textContent = weather.icon;
+
+        temperature.textContent =
+            `${Math.round(current.temperature_2m)}°F`;
+
+        conditions.replaceChildren();
+
+        if (weather.icon) {
+            conditions.appendChild(weatherIcon);
+        }
+
+        conditions.appendChild(
+            document.createTextNode(weather.description)
+        );
 
         location.textContent = "Location: Newberry, SC";
 
@@ -128,23 +208,104 @@ async function fetchWeather() {
         console.error("Weather API error:", error);
 
         temperature.textContent = "Weather unavailable";
-        conditions.textContent = "Please try again later.";
-        location.textContent = "Location: Newberry, SC";
+
+        conditions.textContent =
+            error.name === "AbortError"
+                ? "The weather request timed out. Please try again."
+                : "Unable to load weather. Please try again.";
+
+    } finally {
+        weatherLoading = false;
+
+        if (refreshButton) {
+            refreshButton.disabled = false;
+            refreshButton.textContent = "Refresh Weather";
+        }
     }
 }
 
-fetchWeather();
+// MOTIVATIONAL QUOTES API
 
-// WORKOUT TRACKER: LOCAL STORAGE
-const WORKOUT_STORAGE_KEY = "campusAthleteWorkouts";
+let quoteLoading = false;
 
+// Retrieve a random quote and author from DummyJSON.
+async function fetchMotivationalQuote() {
+    const quoteElement = document.getElementById("motivationalQuote");
+    const authorElement = document.getElementById("quoteAuthor");
+    const refreshButton = document.getElementById("refreshQuote");
+
+    if (!quoteElement || !authorElement) return;
+
+    if (quoteLoading) return;
+
+    quoteLoading = true;
+
+    if (refreshButton) {
+        refreshButton.disabled = true;
+        refreshButton.textContent = "Refreshing...";
+    }
+
+    quoteElement.textContent = "Loading motivational quote...";
+    authorElement.textContent = "";
+
+    try {
+        const data = await fetchJSON(QUOTE_URL);
+
+        // Validate quote and author information.
+        if (
+            typeof data.quote !== "string" ||
+            !data.quote.trim() ||
+            typeof data.author !== "string" ||
+            !data.author.trim()
+        ) {
+            throw new Error("Invalid quote data.");
+        }
+
+        quoteElement.textContent = `"${data.quote.trim()}"`;
+        authorElement.textContent = data.author.trim();
+
+    } catch (error) {
+        console.error("Quote API error:", error);
+
+        // Display a fallback quote if the API fails.
+        quoteElement.textContent =
+            "Keep working toward your goals!";
+
+        authorElement.textContent =
+            "Campus Athlete Success Hub (fallback quote)";
+
+    } finally {
+        quoteLoading = false;
+
+        if (refreshButton) {
+            refreshButton.disabled = false;
+            refreshButton.textContent = "Refresh Quote";
+        }
+    }
+}
+
+// WORKOUT LOCAL STORAGE
+
+// Retrieve and validate saved workouts.
 function getSavedWorkouts() {
     try {
-        const workouts = JSON.parse(
-            localStorage.getItem(WORKOUT_STORAGE_KEY) || "[]"
-        );
+        const savedData = localStorage.getItem(WORKOUT_STORAGE_KEY);
 
-        return Array.isArray(workouts) ? workouts : [];
+        const workouts = JSON.parse(savedData || "[]");
+
+        if (!Array.isArray(workouts)) {
+            return [];
+        }
+
+        return workouts.filter(function (workout) {
+            return (
+                workout &&
+                typeof workout.exercise === "string" &&
+                workout.exercise.trim() !== "" &&
+                typeof workout.date === "string" &&
+                /^\d{4}-\d{2}-\d{2}$/.test(workout.date)
+            );
+        });
 
     } catch (error) {
         console.error("Unable to load workouts:", error);
@@ -152,194 +313,146 @@ function getSavedWorkouts() {
     }
 }
 
-function saveWorkouts(workouts) {
-    try {
-        localStorage.setItem(
-            WORKOUT_STORAGE_KEY,
-            JSON.stringify(workouts)
-        );
+// WORKOUT STREAKS
 
-        return true;
+// Count consecutive workout days without counting duplicate dates.
+function calculateCurrentStreak(workouts) {
+    const today = getLocalDate();
 
-    } catch (error) {
-        console.error("Unable to save workouts:", error);
-        return false;
-    }
-}
-
-// WORKOUT TRACKER: FORM FIELDS
-function updateWorkoutFields() {
-    const typeElement = document.getElementById("workoutType");
-
-    if (!typeElement) return;
-
-    const type = typeElement.value;
-
-    const fields = {
-        setsField: "workoutSets",
-        repsField: "workoutReps",
-        weightField: "workoutWeight",
-        durationField: "workoutDuration",
-        distanceField: "workoutDistance",
-        notesField: "workoutNotes"
-    };
-
-    // Hide all optional workout fields first.
-    Object.entries(fields).forEach(function ([fieldId, inputId]) {
-        const field = document.getElementById(fieldId);
-        const input = document.getElementById(inputId);
-
-        if (field && input) {
-            field.hidden = true;
-            input.disabled = true;
-            input.required = false;
-        }
-    });
-
-    let visibleFields = [];
-
-    // Choose fields based on the workout type.
-    if (type === "Strength") {
-        visibleFields = ["setsField", "repsField", "weightField"];
-    } else if (type === "Cardio") {
-        visibleFields = ["durationField", "distanceField"];
-    } else if (type) {
-        visibleFields = ["durationField", "notesField"];
-    }
-
-    // Display the relevant fields.
-    visibleFields.forEach(function (fieldId) {
-        const field = document.getElementById(fieldId);
-        const input = document.getElementById(fields[fieldId]);
-
-        if (field && input) {
-            field.hidden = false;
-            input.disabled = false;
-        }
-    });
-
-    // Make the appropriate fields required.
-    if (type === "Strength") {
-        document.getElementById("workoutSets").required = true;
-        document.getElementById("workoutReps").required = true;
-    } else if (type) {
-        document.getElementById("workoutDuration").required = true;
-    }
-}
-
-const workoutTypeSelect = document.getElementById("workoutType");
-
-if (workoutTypeSelect) {
-    workoutTypeSelect.addEventListener(
-        "change",
-        updateWorkoutFields
+    const workoutDates = new Set(
+        workouts
+            .map(function (workout) {
+                return workout.date;
+            })
+            .filter(function (date) {
+                return date <= today;
+            })
     );
 
-    updateWorkoutFields();
+    const currentDate = new Date();
+    currentDate.setHours(12, 0, 0, 0);
+
+    let streak = 0;
+
+    // Start with yesterday if no workout was logged today.
+    if (!workoutDates.has(getLocalDate(currentDate))) {
+        currentDate.setDate(currentDate.getDate() - 1);
+    }
+
+    while (workoutDates.has(getLocalDate(currentDate))) {
+        streak++;
+
+        currentDate.setDate(currentDate.getDate() - 1);
+    }
+
+    return streak;
 }
 
-// WORKOUT TRACKER: SAVE WORKOUTS
-const workoutForm = document.getElementById("workoutForm");
+// Format workout dates for display.
+function formatWorkoutDate(dateString) {
+    const date = new Date(`${dateString}T12:00:00`);
 
-if (workoutForm) {
-    workoutForm.addEventListener("submit", function (event) {
-        event.preventDefault();
+    if (Number.isNaN(date.getTime())) {
+        return dateString;
+    }
 
-        const date = document.getElementById("workoutDate").value;
-        const type = document.getElementById("workoutType").value;
-        const exercise = document.getElementById("exerciseName").value;
-        const message = document.getElementById("workoutMessage");
+    return date.toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric"
+    });
+}
 
-        if (!date || !type || !exercise.trim()) {
-            message.textContent = "Please complete the required fields.";
-            message.className = "text-danger mt-2";
-            return;
+// DASHBOARD WORKOUT SUMMARY
+
+// Display the latest workout, current streak, and total workouts.
+function updateDashboardWorkoutSummary() {
+    const recentElement = document.getElementById("recentWorkout");
+    const streakElement = document.getElementById("dashboardWorkoutStreak");
+    const totalElement = document.getElementById("dashboardTotalWorkouts");
+
+    const workouts = getSavedWorkouts();
+    const today = getLocalDate();
+
+    // Sort workouts from newest to oldest.
+    const sortedWorkouts = workouts
+        .filter(function (workout) {
+            return workout.date <= today;
+        })
+        .reverse()
+        .sort(function (first, second) {
+            return second.date.localeCompare(first.date);
+        });
+
+    if (recentElement) {
+        if (sortedWorkouts.length === 0) {
+            recentElement.textContent =
+                "Recent Workout: No workouts logged yet.";
+
+        } else {
+            const latest = sortedWorkouts[0];
+
+            recentElement.textContent =
+                `Recent Workout: ${latest.exercise} ` +
+                `(${formatWorkoutDate(latest.date)})`;
         }
+    }
 
-        const workout = {
-            date: date,
-            type: type,
-            exercise: exercise.trim(),
-            sets: document.getElementById("workoutSets").value,
-            reps: document.getElementById("workoutReps").value,
-            weight: document.getElementById("workoutWeight").value,
-            duration: document.getElementById("workoutDuration").value,
-            distance: document.getElementById("workoutDistance").value,
-            notes: document.getElementById("workoutNotes").value
-        };
+    if (streakElement) {
+        const streak = calculateCurrentStreak(workouts);
+        const unit = streak === 1 ? "day" : "days";
 
-        const workouts = getSavedWorkouts();
-        workouts.push(workout);
+        streakElement.textContent =
+            `Current Workout Streak: ${streak} ${unit}`;
+    }
 
-        if (!saveWorkouts(workouts)) {
-            message.textContent =
-                "Unable to save your workout. Please try again.";
-            message.className = "text-danger mt-2";
-            return;
+    if (totalElement) {
+        totalElement.textContent =
+            `Total Workouts: ${workouts.length}`;
+    }
+}
+
+// INITIALIZATION
+
+// Initialize dashboard features and event listeners.
+function initializeDashboard() {
+    updateDateTime();
+
+    setInterval(updateDateTime, 60000);
+
+    const weatherButton = document.getElementById("refreshWeather");
+    const quoteButton = document.getElementById("refreshQuote");
+
+    if (weatherButton) {
+        weatherButton.addEventListener("click", fetchWeather);
+    }
+
+    if (quoteButton) {
+        quoteButton.addEventListener("click", fetchMotivationalQuote);
+    }
+
+    fetchWeather();
+    fetchMotivationalQuote();
+    updateDashboardWorkoutSummary();
+
+    // Update statistics when another tab changes workout data.
+    window.addEventListener("storage", function (event) {
+        if (
+            event.key === WORKOUT_STORAGE_KEY ||
+            event.key === null
+        ) {
+            updateDashboardWorkoutSummary();
         }
+    });
 
-        message.textContent = "Workout saved successfully!";
-        message.className = "text-success mt-2";
-
-        workoutForm.reset();
-        updateWorkoutFields();
-        displayWorkoutHistory();
+    // Refresh the dashboard when returning to the page.
+    window.addEventListener("pageshow", function () {
+        updateDateTime();
         updateDashboardWorkoutSummary();
     });
 }
 
-// WORKOUT TRACKER: DISPLAY HISTORY
-function displayWorkoutHistory() {
-    const historyElement = document.getElementById("workoutHistory");
-
-    if (!historyElement) return;
-
-    const workouts = getSavedWorkouts();
-
-    historyElement.replaceChildren();
-
-    if (workouts.length === 0) {
-        historyElement.textContent = "No workouts logged yet.";
-        return;
-    }
-
-    workouts.slice().reverse().forEach(function (workout) {
-        const entry = document.createElement("div");
-        entry.className = "workout-entry";
-
-        const heading = document.createElement("h3");
-        heading.className = "h5";
-        heading.textContent = workout.exercise;
-
-        const details = document.createElement("p");
-        details.textContent =
-            `${workout.date} | ${workout.type}`;
-
-        entry.appendChild(heading);
-        entry.appendChild(details);
-        historyElement.appendChild(entry);
-    });
-}
-
-// DASHBOARD: RECENT WORKOUT
-function updateDashboardWorkoutSummary() {
-    const recentElement = document.getElementById("recentWorkout");
-
-    if (!recentElement) return;
-
-    const workouts = getSavedWorkouts();
-
-    if (workouts.length === 0) {
-        recentElement.textContent =
-            "Recent Workout: No workouts logged yet.";
-    } else {
-        const latest = workouts[workouts.length - 1];
-
-        recentElement.textContent =
-            `Recent Workout: ${latest.exercise} (${latest.date})`;
-    }
-}
-
-// INITIALIZE WORKOUT FEATURES
-displayWorkoutHistory();
-updateDashboardWorkoutSummary();
+document.addEventListener(
+    "DOMContentLoaded",
+    initializeDashboard
+);
