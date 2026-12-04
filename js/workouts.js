@@ -1,6 +1,6 @@
 "use strict";
 
-//Campus Athlete Success Hub - Workouts
+// Campus Athlete Success Hub - Workouts
 
 // CONFIGURATION
 

@@ -1,6 +1,6 @@
 "use strict";
 
-//Campus Athlete Success Hub - Dashboard
+// Campus Athlete Success Hub - Dashboard
 
 // CONFIGURATION
 const WORKOUT_STORAGE_KEY = "campusAthleteWorkouts";
