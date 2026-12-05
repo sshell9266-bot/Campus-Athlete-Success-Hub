@@ -258,7 +258,7 @@ async function handleMealSearch(event) {
 
         if (query) {
             if (searchType === "ingredient") {
-                const ingredient = query.replace(/\s+/g, "_");
+                const ingredient = query.toLowerCase().replace(/\s+/g, "_");
 
                 meals = await fetchMeals(
                     `filter.php?i=${encodeURIComponent(ingredient)}`
@@ -485,7 +485,7 @@ function displayMealDetails(meal) {
 
     } else {
         image.hidden = true;
-        image.removeAttribute("src");
+        image.alt = "";
     }
 
     getElement("mealDetailName").textContent = meal.strMeal;

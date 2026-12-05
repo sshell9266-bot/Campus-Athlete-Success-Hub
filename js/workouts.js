@@ -250,6 +250,7 @@ function resetWorkoutForm() {
     getElement("workoutForm").reset();
     getElement("editingWorkoutId").value = "";
     getElement("workoutDate").value = getLocalDate();
+    getElement("workoutDate").max = getLocalDate();
 
     getElement("saveWorkoutButton").textContent = "Save Workout";
     getElement("cancelWorkoutEdit").hidden = true;
@@ -549,7 +550,7 @@ function displayWorkoutHistory() {
                 workout.exercise,
                 workout.type,
                 workout.notes || ""
-            ].join(" ").toLowerCase();
+            ].join(" ").replace(/\s+/g, " ").toLowerCase();
 
             const matchesSearch = searchableText.includes(search);
 

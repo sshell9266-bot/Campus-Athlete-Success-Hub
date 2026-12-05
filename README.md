@@ -1,4 +1,3 @@
-
 # Campus Athlete Success Hub
 
 ## Project Description
