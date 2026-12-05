@@ -181,20 +181,25 @@ The website includes:
 ```text
 Campus-Athlete-Success-Hub/
 |
-|-- index.html
-|-- workouts.html
-|-- nutrition.html
-|-- recovery.html
-|
 |-- css/
 |   |-- style.css
 |
 |-- js/
-|   |-- script.js
-|   |-- workouts.js
 |   |-- nutrition.js
 |   |-- recovery.js
+|   |-- script.js
+|   |-- workouts.js
 |
+|-- screenshots/
+|   |-- dashboard.jpeg
+|   |-- nutrition.jpeg
+|   |-- recovery.jpeg
+|   |-- workouts.jpeg
+|
+|-- index.html
+|-- nutrition.html
+|-- recovery.html
+|-- workouts.html
 |-- README.md
 ```
 
@@ -273,7 +278,7 @@ No additional package installation, API key configuration, or backend server is 
 
 ### Logging Sleep
 
-1. Navigate to the Resources page.
+1. Navigate to the Recovery & Resources page.
 2. Select the wake-up date.
 3. Enter the number of hours slept.
 4. Add an optional sleep quality rating and notes.
@@ -364,31 +369,100 @@ Major improvements include:
 - Improving responsive styling and accessibility
 - Expanding technical documentation
 
+
+### Instructor Feedback and Implementation
+
+Feedback on the initial MVP encouraged me to continue refining the application's functionality, responsive design, and API integration to provide a more complete and user-friendly experience.
+
+Based on this feedback, I identified and completed the following improvements:
+
+- [x] **Functionality:** Expanded workout tracking with editing, deletion, searching, filtering, personal records, and progress charts. Added meal favorites, hydration tracking, and sleep tracking.
+
+- [x] **Responsive Design:** Improved the website's layout using Bootstrap, CSS Grid, Flexbox, responsive media queries, flexible images, and mobile-friendly controls.
+
+- [x] **API Integration:** Improved weather descriptions, added refresh controls, implemented API response validation and error handling, and integrated TheMealDB for meal and recipe searches.
+
+- [x] **User Experience:** Improved navigation, form validation, keyboard accessibility, status messages, and progress indicators.
+
+These improvements helped transform the initial MVP into a more comprehensive application for college student-athletes.
+
+
 ## Testing
 
-Final testing will include:
+The website was tested locally using Visual Studio Code Live Server and Microsoft Edge.
 
-- Navigation between all four pages
-- External API functionality
-- Workout creation, editing, and deletion
-- Workout searching and filtering
-- Workout statistics and chart calculations
-- Meal searches and recipe retrieval
-- Favorite meal management
-- Hydration calculations and daily goals
-- Sleep record management and statistics
-- LocalStorage persistence
-- Form validation and invalid input handling
-- Desktop, tablet, and mobile layouts
-- Keyboard navigation and accessibility
-- Browser console errors
-- GitHub Pages deployment
+### HTML Validation
 
-Final testing results will be documented after verification.
+All four HTML pages were validated using the W3C Nu HTML Checker.
+
+| Page | Errors | Warnings |
+|---|---|---|
+| Home Dashboard | 0 | 0 |
+| Workout Tracker | 0 | 0 |
+| Nutrition and Hydration | 0 | 0 |
+| Recovery and Resources | 0 | 0 |
+
+### Lighthouse Accessibility Testing
+
+All four pages received a perfect accessibility score using Lighthouse.
+
+| Page | Accessibility Score |
+|---|---|
+| Home Dashboard | 100/100 |
+| Workout Tracker | 100/100 |
+| Nutrition and Hydration | 100/100 |
+| Recovery and Resources | 100/100 |
+
+These results demonstrate strong automated accessibility performance but do not independently establish full WCAG compliance.
+
+### Functional Testing
+
+| Feature | Result |
+|---|---|
+| Weather API | Passed |
+| Motivational Quotes API | Passed |
+| Workout Creation, Editing, and Deletion | Passed |
+| Workout Searching and Filtering | Passed |
+| Workout Statistics and Progress Charts | Passed |
+| Meal Name Search | Passed |
+| Main Ingredient Search | Passed |
+| Meal Category Filtering | Passed |
+| Recipe Details and Ingredients | Passed |
+| Favorite Meal Management | Passed |
+| Hydration Goal Management | Passed |
+| Hydration Calculations and Progress | Passed |
+| Hydration Input Validation | Passed |
+| Sleep Record Management | Passed |
+| Sleep Statistics and Goals | Passed |
+| LocalStorage Persistence | Passed |
+| Desktop Layout | Passed |
+| Tablet Layout | Passed |
+| Mobile Layout | Passed |
+| Basic Keyboard Navigation | Passed |
+
+The initial ingredient search issue was no longer present during subsequent testing. All four meal search tests, six recipe and favorite meal tests, and eleven hydration tracker tests passed.
+
+### Deployment Testing
+
+The final GitHub Pages deployment will be verified after all project changes are committed and pushed to GitHub.
 
 ## Screenshots
 
-Screenshots of the completed website will be added after final testing.
+### Home Dashboard
+
+![Home dashboard displaying weather, motivational quotes, workout statistics, and quick navigation](screenshots/dashboard.jpeg)
+
+### Workout Tracker
+
+![Workout tracker displaying workout forms, statistics, and progress tracking](screenshots/workouts.jpeg)
+
+### Nutrition and Hydration
+
+![Nutrition page displaying meal search and daily hydration tracking tools](screenshots/nutrition.jpeg)
+
+### Recovery and Resources
+
+![Recovery page displaying sleep tracking, personal goals, and recovery resources](screenshots/recovery.jpeg)
 
 ## Troubleshooting
 
