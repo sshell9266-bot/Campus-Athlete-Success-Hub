@@ -191,10 +191,10 @@ Campus-Athlete-Success-Hub/
 |   |-- workouts.js
 |
 |-- screenshots/
-|   |-- dashboard.jpeg
-|   |-- nutrition.jpeg
+|   |-- Dashboard.jpeg
+|   |-- Nutrition.jpeg
 |   |-- recovery.jpeg
-|   |-- workouts.jpeg
+|   |-- Workouts.jpeg
 |
 |-- index.html
 |-- nutrition.html
@@ -450,15 +450,15 @@ The final GitHub Pages deployment will be verified after all project changes are
 
 ### Home Dashboard
 
-![Home dashboard displaying weather, motivational quotes, workout statistics, and quick navigation](screenshots/dashboard.jpeg)
+![Home dashboard displaying weather, motivational quotes, workout statistics, and quick navigation](screenshots/Dashboard.jpeg)
 
 ### Workout Tracker
 
-![Workout tracker displaying workout forms, statistics, and progress tracking](screenshots/workouts.jpeg)
+![Workout tracker displaying workout forms, statistics, and progress tracking](screenshots/Workouts.jpeg)
 
 ### Nutrition and Hydration
 
-![Nutrition page displaying meal search and daily hydration tracking tools](screenshots/nutrition.jpeg)
+![Nutrition page displaying meal search and daily hydration tracking tools](screenshots/Nutrition.jpeg)
 
 ### Recovery and Resources
 
